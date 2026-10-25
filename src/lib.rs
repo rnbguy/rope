@@ -59,7 +59,10 @@ fn recv_msg(magic_string: &str) -> AResult<(HashSet<IpAddr>, u16, TxtProperties)
             if info.get_fullname() == expected_fullname {
                 debug!("Matched service: {info:?}");
                 return Ok((
-                    info.get_addresses().clone(),
+                    info.get_addresses()
+                        .iter()
+                        .map(|ip| ip.to_ip_addr())
+                        .collect(),
                     info.get_port(),
                     info.get_properties().clone(),
                 ));
